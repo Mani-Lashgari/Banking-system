@@ -1,0 +1,90 @@
+"""
+main.py
+"""
+from bank import Bank
+from branch import Branch
+from customer import Customer
+from account import Account
+
+
+def main_menu() -> str:
+    """
+    Displays the account management menu and prompts the user to select an available operation.
+    """
+    print("Please choose an option:\n\
+1. Add a bank\n\
+2. Add a branch\n\
+3. Add a customer\n\
+4. Add an account\n\
+5. Exit")
+
+
+def bank_menu(bank) -> None:
+    """
+    Print the menu of bank.
+    """
+    print("Please choose an option:\n\
+1.Add a branch\n\
+2.Branches list\n\
+3.Find an account\n\
+4.Back")
+    while True:
+        choice = input("Choice: ")
+        if choice == "1":
+            bank.add_branch(Branch(input("Please enter the address: "), None, None))
+        elif choice == "2":
+            for index, branch in enumerate(bank.get_branches(), 1):
+                print(f"{index}. {branch.branch_address}")
+        elif choice == "3":
+            bank.find_account(input("Please enter the account ID: "))
+        elif choice == "4":
+            main_menu()
+            break
+        else:
+            print("Invalid choice! Please select a valid menu option.")
+
+
+def branch_menu() -> None:
+    """
+    Print the menu of branch.
+    """
+
+
+def customer_menu() -> None:
+    """
+    Print the menu of customer.
+    """
+
+
+def account_menu() -> None:
+    """
+    Print the menu of account.
+    """
+
+
+def control() -> None:
+    """
+    Control the flow.
+    """
+    main_menu()
+    while True:
+        option = input("Choice: ")
+        if option == "1":
+            bank_menu(Bank(input("Please enter the name of bank: ")))
+        elif option == "2":
+            Branch(input("Enter the address: "), None, None)
+            branch_menu()
+        elif option == "3":
+            Customer(input("Enter your name: "), input("Enter your national id:"), None)
+            customer_menu()
+        elif option == "4":
+            Account()
+            account_menu()
+        elif option == "5":
+            break
+        else:
+            print("Invalid choice! Please select a valid menu option.")
+
+
+if __name__ == "__main__":
+    control()
