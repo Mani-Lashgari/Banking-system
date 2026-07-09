@@ -62,10 +62,28 @@ def branch_menu(branch) -> None:
             print("Invalid choice! Please select a valid menu option.")
 
 
-def customer_menu() -> None:
+def customer_menu(customer) -> None:
     """
     Print the menu of customer.
     """
+    print("Please choose an option:\n\
+1.Add account\n\
+2.Accounts list\n\
+3.Total balance\n\
+4.Back")
+    while True:
+        choice = input("Choice: ")
+        if choice == "1":
+            customer.add_account()
+        elif choice == "2":
+            customer.get_accounts_list()
+        elif choice == "3":
+            customer.get_total_balance()
+        elif choice == "4":
+            main_menu()
+            break
+        else:
+            print("Invalid choice! Please select a valid menu option.")
 
 
 def account_menu() -> None:
