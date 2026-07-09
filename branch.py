@@ -13,7 +13,7 @@ class Branch:
         self.branch_address = branch_address
 
         if employees_list is None:
-            employees_list = []
+            self.employees_list = []
         else:
             self.employees_list = employees_list
 

@@ -32,11 +32,12 @@ def bank_menu(bank) -> None:
         choice = input("Choice: ")
         if choice == "1":
             bank.add_branch(Branch(input("Please enter the address: "), None))
+            print("The branch is added successfully.")
         elif choice == "2":
             for index, branch in enumerate(bank.get_branches(), 1):
                 print(f"{index}. {branch.branch_address}")
         elif choice == "3":
-            bank.find_account(input("Please enter the account ID: "))
+            print(bank.find_account(input("Please enter the account ID: ")))
         elif choice == "4":
             main_menu()
             break
@@ -50,12 +51,20 @@ def branch_menu(branch) -> None:
     """
     print("Please choose an option:\n\
 1.Assign employee\n\
-2.Back")
+2.Employees list\n\
+3.Branch info\n\
+4.Back")
     while True:
         choice = input("Choice: ")
         if choice == "1":
-            branch.add_employee()
+            branch.add_employee(input("Enter the name: "))
+            print("The employee is added successfully.")
         elif choice == "2":
+            for index, branch_name in enumerate(branch.employees_list):
+                print(f"{index + 1}. {branch_name}")
+        elif choice == "3":
+            print(branch.get_branch_info())
+        elif choice == "4":
             main_menu()
             break
         else:
@@ -75,10 +84,12 @@ def customer_menu(customer) -> None:
         choice = input("Choice: ")
         if choice == "1":
             customer.add_account()
+            print("The account is added successfully.")
         elif choice == "2":
-            customer.get_accounts_list()
+            for index, account in enumerate(customer.get_accounts_list()):
+                print(f"{index + 1}. Owner: {account.owner} | Account ID: {account.account_id}")
         elif choice == "3":
-            customer.get_total_balance()
+            print(f"The total balance is: {customer.get_total_balance()}")
         elif choice == "4":
             main_menu()
             break
@@ -100,15 +111,15 @@ def account_menu(account) -> None:
     while True:
         choice = input("Choice: ")
         if choice == "1":
-            account.deposit(input("Amount: "))
+            print(account.deposit(input("Amount: ")))
         elif choice == "2":
-            account.withdraw(input("Amount: "))
+            print(account.withdraw(input("Amount: ")))
         elif choice == "3":
-            account.get_balance()
+            print(account.get_balance())
         elif choice == "4":
-            account.get_info()
+            print(account.get_info())
         elif choice == "5":
-            account.activation()
+            print(account.activation(input("Please select the activation(True/False): ")))
         elif choice == "6":
             main_menu()
             break
