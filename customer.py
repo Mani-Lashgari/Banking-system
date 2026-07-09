@@ -9,7 +9,7 @@ class Customer:
     """
     next_id = "1"
 
-    def __init__(self, name: str, national_id: str, accounts_list: None):
+    def __init__(self, name: str, national_id: str, accounts_list=None):
         self.name = name
         self.customer_id = Customer.next_id
         Customer.next_id = int(Customer.next_id) + 1

@@ -126,14 +126,11 @@ def control() -> None:
         if option == "1":
             bank_menu(Bank(input("Please enter the name of bank: ")))
         elif option == "2":
-            Branch(input("Enter the address: "), None)
-            branch_menu()
+            branch_menu(Branch("Enter your address: "))
         elif option == "3":
-            Customer(input("Enter your name: "), input("Enter your national id:"), None)
-            customer_menu()
+            customer_menu(Customer(input("Enter your name: "), input("Enter your national id: ")))
         elif option == "4":
-            Account()
-            account_menu()
+            account_menu(Account("Enter your name: "))
         elif option == "5":
             break
         else:
