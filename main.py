@@ -31,7 +31,7 @@ def bank_menu(bank) -> None:
     while True:
         choice = input("Choice: ")
         if choice == "1":
-            bank.add_branch(Branch(input("Please enter the address: "), None, None))
+            bank.add_branch(Branch(input("Please enter the address: "), None))
         elif choice == "2":
             for index, branch in enumerate(bank.get_branches(), 1):
                 print(f"{index}. {branch.branch_address}")
@@ -44,10 +44,22 @@ def bank_menu(bank) -> None:
             print("Invalid choice! Please select a valid menu option.")
 
 
-def branch_menu() -> None:
+def branch_menu(branch) -> None:
     """
     Print the menu of branch.
     """
+    print("Please choose an option:\n\
+1.Assign employee\n\
+2.Back")
+    while True:
+        choice = input("Choice: ")
+        if choice == "1":
+            branch.add_employee()
+        elif choice == "2":
+            main_menu()
+            break
+        else:
+            print("Invalid choice! Please select a valid menu option.")
 
 
 def customer_menu() -> None:
@@ -72,7 +84,7 @@ def control() -> None:
         if option == "1":
             bank_menu(Bank(input("Please enter the name of bank: ")))
         elif option == "2":
-            Branch(input("Enter the address: "), None, None)
+            Branch(input("Enter the address: "), None)
             branch_menu()
         elif option == "3":
             Customer(input("Enter your name: "), input("Enter your national id:"), None)
