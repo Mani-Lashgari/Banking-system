@@ -86,10 +86,34 @@ def customer_menu(customer) -> None:
             print("Invalid choice! Please select a valid menu option.")
 
 
-def account_menu() -> None:
+def account_menu(account) -> None:
     """
     Print the menu of account.
     """
+    print("Please choose an option:\n\
+1.Deposit\n\
+2.Withdray\n\
+3.Balance\n\
+4.Information\n\
+5.Activation\n\
+6.Back")
+    while True:
+        choice = input("Choice: ")
+        if choice == "1":
+            account.deposit(input("Amount: "))
+        elif choice == "2":
+            account.withdraw(input("Amount: "))
+        elif choice == "3":
+            account.get_balance()
+        elif choice == "4":
+            account.get_info()
+        elif choice == "5":
+            account.activation()
+        elif choice == "6":
+            main_menu()
+            break
+        else:
+            print("Invalid choice! Please select a valid menu option.")
 
 
 def control() -> None:
