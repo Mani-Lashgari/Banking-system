@@ -7,9 +7,12 @@ class Customer:
     """
     Represents a bank customer.
     """
-    def __init__(self, name: str, customer_id: str, national_id: str, accounts_list: list):
+    next_id = "1"
+
+    def __init__(self, name: str, national_id: str, accounts_list: None):
         self.name = name
-        self.customer_id = customer_id
+        self.customer_id = Customer.next_id
+        Customer.next_id = int(Customer.next_id) + 1
         self.national_id = national_id
         if accounts_list is None:
             accounts_list = []
