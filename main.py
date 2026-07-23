@@ -24,22 +24,17 @@ def bank_menu(bank: Bank) -> None:
     Print the menu of bank.
     """
     line("Please choose an option:\n\
-1.Add a branch\n\
-2.Branches list\n\
-3.Find an account\n\
-4.Back")
+1.Branches list\n\
+2.Find an account\n\
+3.Back")
     while True:
         choice = input("Choice: ")
         if choice == "1":
-            address = input("Please enter the address: ")
-            branch_menu(Branch(address, None))
-            print("The branch is added successfully.")
-        elif choice == "2":
             for index, branch in enumerate(bank.get_branches(), 1):
                 print(f"{index}. {branch.branch_address}")
-        elif choice == "3":
+        elif choice == "2":
             print(bank.find_account(input("Please enter the account ID: ")))
-        elif choice == "4":
+        elif choice == "3":
             main_menu()
             break
         else:
@@ -138,18 +133,18 @@ def control() -> None:
         if option == "1":
             bank_menu(Bank(input("Please enter the name of bank: ")))
         elif option == "2":
-            branch_menu(Branch("Enter your address: "))
+            branch_menu(Branch(input("Enter your address: ")))
         elif option == "3":
             customer_menu(Customer(input("Enter your name: "), input("Enter your national id: ")))
         elif option == "4":
-            account_menu(Account("Enter your name: "))
+            account_menu(Account(input("Enter your name: ")))
         elif option == "5":
             break
         else:
             print("Invalid choice! Please select a valid menu option.")
 
 
-def line(text : str) -> str:
+def line(text: str) -> str:
     """
     Printing lines.
     """
