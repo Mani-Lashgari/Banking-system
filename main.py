@@ -11,7 +11,7 @@ def main_menu() -> str:
     """
     Displays the account management menu and prompts the user to select an available operation.
     """
-    print("Please choose an option:\n\
+    line("Please choose an option:\n\
 1. Add a bank\n\
 2. Add a branch\n\
 3. Add a customer\n\
@@ -19,11 +19,11 @@ def main_menu() -> str:
 5. Exit")
 
 
-def bank_menu(bank) -> None:
+def bank_menu(bank: Bank) -> None:
     """
     Print the menu of bank.
     """
-    print("Please choose an option:\n\
+    line("Please choose an option:\n\
 1.Add a branch\n\
 2.Branches list\n\
 3.Find an account\n\
@@ -31,7 +31,8 @@ def bank_menu(bank) -> None:
     while True:
         choice = input("Choice: ")
         if choice == "1":
-            bank.add_branch(Branch(input("Please enter the address: "), None))
+            address = input("Please enter the address: ")
+            branch_menu(Branch(address, None))
             print("The branch is added successfully.")
         elif choice == "2":
             for index, branch in enumerate(bank.get_branches(), 1):
@@ -45,11 +46,11 @@ def bank_menu(bank) -> None:
             print("Invalid choice! Please select a valid menu option.")
 
 
-def branch_menu(branch) -> None:
+def branch_menu(branch: Branch) -> None:
     """
     Print the menu of branch.
     """
-    print("Please choose an option:\n\
+    line("Please choose an option:\n\
 1.Assign employee\n\
 2.Employees list\n\
 3.Branch info\n\
@@ -71,11 +72,11 @@ def branch_menu(branch) -> None:
             print("Invalid choice! Please select a valid menu option.")
 
 
-def customer_menu(customer) -> None:
+def customer_menu(customer: Customer) -> None:
     """
     Print the menu of customer.
     """
-    print("Please choose an option:\n\
+    line("Please choose an option:\n\
 1.Add account\n\
 2.Accounts list\n\
 3.Total balance\n\
@@ -97,11 +98,11 @@ def customer_menu(customer) -> None:
             print("Invalid choice! Please select a valid menu option.")
 
 
-def account_menu(account) -> None:
+def account_menu(account: Account) -> None:
     """
     Print the menu of account.
     """
-    print("Please choose an option:\n\
+    line("Please choose an option:\n\
 1.Deposit\n\
 2.Withdray\n\
 3.Balance\n\
@@ -146,6 +147,15 @@ def control() -> None:
             break
         else:
             print("Invalid choice! Please select a valid menu option.")
+
+
+def line(text : str) -> str:
+    """
+    Printing lines.
+    """
+    print("-" * len(text))
+    print(text)
+    print("-" * len(text))
 
 
 if __name__ == "__main__":
