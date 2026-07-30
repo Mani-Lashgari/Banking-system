@@ -1,4 +1,4 @@
-# 🏦 Bank Management System
+<h1 align="center">🏦 Bank Management System</h1>
 
 <p align="center">
   A simple yet well-structured <strong>Bank Management System</strong> built with <strong>Python</strong> using <strong>Object-Oriented Programming (OOP)</strong>.
