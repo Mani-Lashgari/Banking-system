@@ -14,7 +14,6 @@
 
 </p>
 
----
 
 ## 📖 Overview
 
@@ -24,7 +23,6 @@ The project models a simplified banking environment where users can create banks
 
 Although designed as an educational project, the codebase follows a modular structure that can be extended into a larger banking application.
 
----
 
 # ✨ Features
 
@@ -58,7 +56,6 @@ Although designed as an educational project, the codebase follows a modular stru
 * View account details
 * Store account creation date
 
----
 
 # 🏗 Project Architecture
 
@@ -88,7 +85,6 @@ Although designed as an educational project, the codebase follows a modular stru
       +-----------------+
 ```
 
----
 
 # 📂 Project Structure
 
@@ -105,7 +101,6 @@ Bank-Management-System/
 └── LICENSE
 ```
 
----
 
 # 🛠 Built With
 
@@ -114,7 +109,6 @@ Bank-Management-System/
 * Python Standard Library
 * Command Line Interface (CLI)
 
----
 
 # 🚀 Getting Started
 
@@ -136,7 +130,6 @@ cd python-bank-management-system
 python main.py
 ```
 
----
 
 # 📋 Main Menu
 
@@ -150,7 +143,6 @@ python main.py
 
 Each menu contains dedicated options for managing the selected entity.
 
----
 
 # 📚 Class Overview
 
@@ -162,7 +154,6 @@ Responsible for:
 * Returning branch lists
 * Searching accounts
 
----
 
 ## 🏢 Branch
 
@@ -172,7 +163,6 @@ Responsible for:
 * Managing employees
 * Displaying branch information
 
----
 
 ## 👤 Customer
 
@@ -182,7 +172,6 @@ Responsible for:
 * Multiple bank accounts
 * Total balance calculation
 
----
 
 ## 💳 Account
 
@@ -194,7 +183,6 @@ Responsible for:
 * Account information
 * Activation status
 
----
 
 # 🔄 Workflow
 
@@ -219,7 +207,6 @@ Create an Account
       └─────────────► Account Information
 ```
 
----
 
 # ⚠ Known Limitations
 
@@ -236,7 +223,6 @@ Current limitations include:
 * No transaction history
 * No money transfer between accounts
 
----
 
 # 🧪 Learning Objectives
 
@@ -249,7 +235,6 @@ This project demonstrates practical implementation of:
 * Command-line application development
 * Basic banking system design
 
----
 
 # 📄 License
 
@@ -257,11 +242,8 @@ This project is released under the **MIT License**.
 
 Feel free to use, modify, and distribute it for educational purposes.
 
----
 
 # 👨‍💻 Author
 [Mani Lashgari](https://github.com/ManiLashgari)
 
 [Daniyal Iran Mehr (Advisor)](https://github.com/Daniyaliranmehr)
-
----
